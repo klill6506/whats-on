@@ -1,0 +1,8 @@
+Auto-deploy webhook (until then, deploys are manual): GitHub → klill6506/whats-on → Settings → Webhooks → Add webhook → Payload URL https://coolify.kenlill.com/webhooks/source/github/events/manual, content type application/json, Secret = contents of C:\temp\whatson-repro\webhook_secret.txt (on this computer), "Just the push event".
+Copy TMDB_API_KEY from the Render dashboard env vars into the Coolify app's env vars — needed for posters/streaming services on new recommendation refreshes.
+Then POST https://whatson.kenlill.com/api/admin/retag once (regenerates taste tags — the old bug had wiped them; costs pennies).
+On the main machine: re-register the memory-sync task — poetry run sherpa-memory-sync install-schedule in D:\dev\sherpa-memory-sync — so about-ken actually runs nightly.
+User-level CLAUDE.md (unreachable from this machine — C:\Users\Ken2\.claude\CLAUDE.md on the main one): replace the Deployment section body with:
+GitHub + Render (Virginia) or GitHub + Coolify (kenlill.com, Hetzner) are the supported deployments. Coolify is preferred for new/migrating apps — currently hosts sherpa-hub (kenlill.com), games-mahjong, worth-the-run, and whats-on; the tax suite apps remain on Render pending migration (playbook: D:\dev\sherpa-server\MIGRATION-RENDER-TO-COOLIFY.md). Small temporary tools and one-off scripts do not need to follow this — use judgment based on the scope of the project.
+
+Use the app for a few days, then suspend the Render service yourself (I left it untouched).
